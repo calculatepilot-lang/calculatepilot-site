@@ -16,6 +16,13 @@ RewriteRule \.(md|py|sh|sql|example|log|bak|map)$ - [R=404,L]
 RewriteCond %{REQUEST_URI} ^/guides/index\.html$ [NC]
 RewriteRule ^ https://www.calculatepilot.com/guides/ [R=301,L,NE]
 
+# English-only site (Dec 2026): the Spanish, French and German versions were removed.
+# Every old /es/, /fr/, /de/ URL 301s in one hop to the identical English page, so links and rankings carry over.
+RewriteRule ^(?:fr|de|es)(financial|health|math|other)-calculators\.html$ https://www.calculatepilot.com/$1-calculators.html [R=301,L,NE]
+RewriteRule ^(?:es|fr|de)(?:/(?:index\.html)?)?$ https://www.calculatepilot.com/ [R=301,L,NE]
+RewriteRule ^(?:es|fr|de)/guides/(?:index\.html)?$ https://www.calculatepilot.com/guides/ [R=301,L,NE]
+RewriteRule ^(?:es|fr|de)/(.+)$ https://www.calculatepilot.com/$1 [R=301,L,NE]
+
 # Hostinger temporary domain (*.hostingersite.com) must not serve a second public copy of the site.
 RewriteCond %{HTTP_HOST} \.hostingersite\.com$ [NC]
 RewriteRule ^ https://www.calculatepilot.com%{REQUEST_URI} [R=301,L,NE]
@@ -25,8 +32,6 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^calculatepilot\.com$ [NC]
 RewriteRule ^ https://www.calculatepilot.com%{REQUEST_URI} [R=301,L,NE]
 
-# Missing slash on locale hubs: /frfinancial-calculators.html -> /fr/financial-calculators.html
-RewriteRule ^(fr|de|es)(financial|health|math|other)-calculators\.html$ /$1/$2-calculators.html [R=301,L]
 
 # Moved EN calculator
 RewriteRule ^financial/car-depreciation-calculator\.html$ /other/car-depreciation-calculator.html [R=301,L]
@@ -36,17 +41,13 @@ RewriteRule ^css/style\.css$ /css/styles.css [R=301,L]
 RewriteRule ^js/site\.js$ /js/language-selector.js [R=301,L]
 RewriteRule ^js/percentage-calculator\.js$ /js/percentage.js [R=301,L]
 
-# Unpublished locale URL -> English original (stops Ahrefs 404 errors)
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(fr|de|es)/(.+)$ /$2 [R=301,L]
 
-# Privacy-first analytics consent and site-wide language selector.
+# Privacy-first analytics consent.
 <IfModule mod_substitute.c>
   AddOutputFilterByType SUBSTITUTE text/html
   SubstituteMaxLineLength 2m
   Substitute "s|<script src=\"https://analytics.ahrefs.com/analytics.js\" data-key=\"HAKNwRlvdHsSgoa1o6fIfA\" async></script>||i"
-  Substitute "s|</head>|<script src=\"/js/consent.js?v=20261025\" defer></script>\n<script src=\"https://www.calculatepilot.com/js/language-selector.js?v=20260923\" defer></script>\n</head>|i"
+  Substitute "s|</head>|<script src=\"/js/consent.js?v=20261025\" defer></script>\n</head>|i"
   Substitute "s|\"@type\": \"SoftwareApplication\"|\"@type\": \"WebApplication\"|"
   Substitute "s|\"@type\":\"SoftwareApplication\"|\"@type\":\"WebApplication\"|"
   Substitute "s| *\"browserRequirements\": \"Requires a modern web browser\",||"

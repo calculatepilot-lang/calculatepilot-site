@@ -1,6 +1,6 @@
 """Stamp the dark-green site footer (css/footer.css) on every page and link css/mobile-fix.css.
 
-Single source of truth for the footer markup in EN / ES / FR / DE. Idempotent: re-running replaces the existing
+Single source of truth for the footer markup (English-only site since Dec 2026; the ES/FR/DE strings are unused). Idempotent: re-running replaces the existing
 <footer class="site-footer"> and keeps the per-calculator "Embed this calculator" link that nav.js reads.
 
 Usage: python tools/footer_build.py [--check] [page.html ...]     (default: every page, --check only reports)
@@ -167,11 +167,11 @@ def footer_html(page, embed_href=None):
         '<div class="cpf-bottom footer-bottom"><div class="cpf-legal"><p class="cpf-copy">%(copy)s</p><ul class="cpf-links">'
         '<li><a href="/privacy.html">%(privacy)s</a></li><li><a href="/terms.html">%(terms)s</a></li>'
         '<li class="cpf-ok">%(shield)s<a href="/privacy.html">%(client)s</a></li><li><a href="/privacy.html">%(nolog)s</a></li>%(embed)s</ul></div>'
-        '<nav class="footer-langs" data-lang-switch aria-label="%(langlbl)s">%(langs)s</nav></div></div></footer>'
+        '</div></div></footer>'
     ) % dict(home=home, homelbl=esc(t["home"]), tag=esc(t["tag"]), support=esc(t["support"]), social=social, wp=WP_URL, wpico=WP_ICON,
              wppre=esc(t["wp_pre"]), wpname=t["wp_name"], wpext=WP_EXT, cols="".join(cols), copy=esc(t["copy"]), privacy=esc(t["privacy"]),
              terms=esc(t["terms"]), shield=SHIELD, client=esc(t["clientside"]), nolog=esc(t["nolog"]), embed=embed_li,
-             langlbl=esc(t["lang"]), langs=lang_links(page, lg))
+             )
 
 
 def pages():

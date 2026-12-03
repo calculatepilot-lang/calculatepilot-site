@@ -212,6 +212,7 @@ def fix_metas(path: Path) -> None:
 
 
 def add_hreflang_file(path: Path, rel: str) -> None:
+    return  # English-only site since Dec 2026: no hreflang.
     html = read(path)
     if 'hreflang="en"' in html:
         return

@@ -24,7 +24,27 @@
     },
     {
       "source": "/(fr|de|es)(financial|health|math|other)-calculators.html",
-      "destination": "/$1/$2-calculators.html",
+      "destination": "/$2-calculators.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de)/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de)/guides/index.html",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de)/:path*",
+      "destination": "/:path*",
       "permanent": true
     },
     {
