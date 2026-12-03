@@ -299,6 +299,7 @@ def rebuild_sitemaps() -> None:
         f"{HOST}/other-calculators.html",
         f"{HOST}/about.html",
         f"{HOST}/methodology.html",
+        f"{HOST}/press.html",
         f"{HOST}/pricing.html",
         f"{HOST}/privacy.html",
         f"{HOST}/terms.html",
