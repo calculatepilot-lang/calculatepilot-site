@@ -20,8 +20,7 @@ def main(tpl, page, title, desc):
     new_url = "https://www.calculatepilot.com/" + page
     html = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", html)
     html = html.replace('<link rel="canonical" href="%s">' % old_url,
-                        '<link rel="canonical" href="%s">\n<link rel="alternate" hreflang="en" href="%s">\n'
-                        '<link rel="alternate" hreflang="x-default" href="%s">' % (new_url, new_url, new_url))
+                        '<link rel="canonical" href="%s">' % new_url)
     html = html.replace(old_url, new_url)
     html = re.sub(r"<title>.*?</title>", "<title>%s</title>" % title, html, count=1, flags=re.S)
     for pat in (r'(<meta property="og:title" content=")[^"]*', r'(<meta name="twitter:title" content=")[^"]*'):

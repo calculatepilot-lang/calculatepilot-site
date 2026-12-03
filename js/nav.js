@@ -61,30 +61,8 @@
     const header=document.querySelector('header.site-header');
     if(header) header.insertAdjacentHTML('afterend',TICKER);
   }
-  function loadLanguageSelector(cb){
-    if(typeof window.__cpMountLanguage==='function'){
-      window.__cpMountLanguage();
-      if(cb) cb();
-      return;
-    }
-    if([...document.scripts].some((s)=>s.src&&s.src.indexOf('language-selector.js')!==-1)){
-      const wait=()=>{
-        if(typeof window.__cpMountLanguage==='function'){
-          window.__cpMountLanguage();
-          if(cb) cb();
-        } else setTimeout(wait,40);
-      };
-      wait();
-      return;
-    }
-    const s=document.createElement('script');
-    s.src='/js/language-selector.js?v=20260916hf';
-    s.onload=function(){
-      if(typeof window.__cpMountLanguage==='function') window.__cpMountLanguage();
-      if(cb) cb();
-    };
-    document.head.appendChild(s);
-  }
+  // English-only site (Dec 2026): no language selector to load.
+  function loadLanguageSelector(cb){ if(cb) cb(); }
   function pageEmbedHref(){
     const current=document.querySelector('footer.site-footer');
     if(!current) return null;
