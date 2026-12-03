@@ -12,6 +12,13 @@ If `check.py` fails, do not publish; rebuild with the builder. Daily/automated a
 
 ## Site footer (mandatory)
 Every page uses the same footer (dark green design, `css/footer.css`). Never hand-edit or paste a footer into a page.
-Markup and translations (EN/ES/FR/DE) live in `tools/footer_build.py`; after adding a page or changing the footer run
-`python tools/footer_build.py` (idempotent, rewrites every page; it also links `css/mobile-fix.css`, the phone layout fixes: nothing may scroll sideways on a phone, so put phone-only layout fixes there, not inline). `tools/guide_build.py` runs it for every guide it builds. The homepage footers are also cloned by `js/nav.js` /
-`js/locale-chrome.js` at runtime, so they must come from the generator too. Bump `CSS_VER` when `css/footer.css` changes.
+Markup lives in `tools/footer_build.py`; after adding a page or changing the footer run
+`python tools/footer_build.py` (idempotent, rewrites every page; it also links `css/mobile-fix.css`, the phone layout fixes: nothing may scroll sideways on a phone, so put phone-only layout fixes there, not inline). `tools/guide_build.py` runs it for every guide it builds. The homepage footers are also cloned by `js/nav.js` at runtime, so they must come from the generator too. Bump `CSS_VER` when `css/footer.css` changes.
+
+## English only (since Dec 2026)
+The site is English-only. The ES/FR/DE folders were removed and `.htaccess` 301s every old `/es/`, `/fr/`, `/de/` URL to the same English page.
+Do not add hreflang tags, language switchers or translated pages.
+
+## Calculator to guide links
+After publishing guides, run `python tools/related_guides_build.py` so each calculator links (in plain HTML, before `</main>`)
+to up to 3 guides that cite it. `--check` reports pages that are out of date.
